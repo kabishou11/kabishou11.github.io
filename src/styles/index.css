@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "./site.css";
+
+@theme {
+  --font-sans: "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+}
