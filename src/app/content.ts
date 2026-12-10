@@ -9,27 +9,67 @@ export const facts = {
   focus: 'Inference · retrieval · agents',
 }
 
+export const aboutTitle = 'Production inference, retrieval, and agents'
+
+export const aboutParagraphs = [
+  'I’m Peter Zhu (朱磊). I live in Suzhou and work on large-model systems at ECARX (Geely Holding).',
+  'The work is production inference, retrieval, and agents in one stack: serving models on Hopper-class GPUs, keeping search honest when BM25 and vector scores disagree, and giving an agent a policy trail when it reaches the web.',
+  'I keep a small public set that matches that job, and I send the rest upstream. As of 2026-12-10, GitHub indexes 60 merged pull requests outside my own repositories.',
+]
+
+export const heroAboutZh = [
+  '我是 Peter Zhu（朱磊），在苏州、在 ECARX（亿咖通，吉利控股）做大模型系统。白天把推理跑稳，把检索在关键词和向量对不上的时候也做诚实，让 Agent 碰到网页时留得住策略痕迹。',
+  '开源是正经工作。截至 2026-12-10，GitHub 索引显示我在自己仓库之外有 60 个已合并的上游 PR。我自己养的仓库对着同一件事：',
+]
+
+export const heroAboutEn = [
+  'Most days at ECARX go into production inference, retrieval, and agents — serving models, keeping search honest when BM25 and vector scores disagree, and giving agent tools a policy trail instead of a raw pipe to the web.',
+  'Off the keyboard I lift, walk the hills around Suzhou, and cook for people I like feeding. No performance — just a life next to the work.',
+]
+
+export const hobbies = [
+  {
+    title: 'Fitness',
+    titleZh: '健身',
+    body: 'Weights a few evenings a week. Nothing fancy — just so sitting all day doesn’t get the last word.',
+  },
+  {
+    title: 'Hiking',
+    titleZh: '徒步',
+    body: 'When the week lets go, I walk. Hills around Suzhou, or a longer trail if I can steal a weekend.',
+  },
+  {
+    title: 'Cooking',
+    titleZh: '做饭',
+    cook: true,
+    body: 'I cook for the people I like feeding. Simple pots, slow evenings, more rice than recipes.',
+  },
+] as const
+
 export const projects = [
   {
     name: 'deepinfer-hopper',
     href: 'https://github.com/kabishou11/deepinfer-hopper',
     tag: 'Python · CUDA',
+    line: 'Hopper / H200 inference',
     blurb:
-      'LLM inference that actually exploits NVIDIA H200 / Hopper (SM90) — a DeepInfer adaptation, not a generic CUDA checkbox build. H200 tok/s is still hardware-blocked in-tree; the public work is the SM90 path and H200-first configs.',
+      'LLM inference built for NVIDIA H200 / Hopper (SM90): a DeepInfer adaptation with an SM90 path and H200-first configs, not a generic CUDA checkbox build.',
   },
   {
     name: 'search-gateway',
     href: 'https://github.com/kabishou11/search-gateway',
     tag: 'TypeScript · MCP',
+    line: 'self-hosted Web Search MCP',
     blurb:
-      'Self-hosted Web Search MCP for data-sensitive agents: policy-controlled egress, PII-minimized queries, and audited citations. Official APIs or your own SearXNG — never search-engine scraping.',
+      'Self-hosted Web Search MCP for data-sensitive agents. Policy-controlled egress, PII-minimized queries, audited citations. Official APIs or your own SearXNG — not search-engine scraping.',
   },
   {
     name: 'os-hybrid-kit',
     href: 'https://github.com/kabishou11/os-hybrid-kit',
     tag: 'Python · OpenSearch',
+    line: 'OpenSearch hybrid search (BM25 + kNN)',
     blurb:
-      'Portable OpenSearch hybrid search: BM25 plus kNN, fused with RRF or weighted scores. Thin Dify, LangChain, and LlamaIndex adapters so it drops into an existing pipeline.',
+      'Portable OpenSearch hybrid search: BM25 plus kNN, fused with RRF or weighted scores. Thin adapters for Dify, LangChain, and LlamaIndex so it drops into an existing pipeline.',
   },
 ] as const
 

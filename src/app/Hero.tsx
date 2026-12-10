@@ -1,5 +1,19 @@
 import { useEffect, useRef } from 'react'
-import { projects } from './content'
+import { heroAboutEn, heroAboutZh, projects } from './content'
+
+const PATTERN_ROW = 'P E T E R   Z H U   P E T E R   Z H U   P E T E R   Z H U'
+
+function HeroPattern({ inverted = false }: { inverted?: boolean }) {
+  return (
+    <div className={inverted ? 'hero-pattern is-inverted' : 'hero-pattern'} aria-hidden="true">
+      {Array.from({ length: 12 }, (_, i) => (
+        <div key={i} className={i % 2 ? 'hero-pattern-row is-offset' : 'hero-pattern-row'}>
+          {PATTERN_ROW}
+        </div>
+      ))}
+    </div>
+  )
+}
 
 type Motion = {
   x: number
@@ -264,6 +278,7 @@ export function Hero() {
     >
       <div className="hero-flip">
         <div className="hero-face hero-front">
+          <HeroPattern />
           <div className="hero-content">
             <h1 className="hero-title">
               <span className="hero-title-base">Hello, </span>
@@ -271,6 +286,7 @@ export function Hero() {
               <span className="hero-title-signature"> Peter Zhu</span>
             </h1>
             <p className="hero-subtitle">Inference · retrieval · agents · Suzhou</p>
+            <p className="hero-kicker">ECARX · Geely Holding</p>
           </div>
           <figure className="snorlax snorlax--sleep" aria-hidden="true">
             <img src="/assets/img/snorlax/sleep-side.png" alt="" width={357} height={271} decoding="async" />
@@ -279,6 +295,7 @@ export function Hero() {
             SCROLL / <span className="hero-prompt-move">MOVE / </span>CLICK
           </p>
           <div className="hero-lens" aria-hidden="true">
+            <HeroPattern inverted />
             <div className="hero-content">
               <p className="hero-title is-inverted">
                 <span className="hero-title-base">你好，</span>
@@ -286,6 +303,7 @@ export function Hero() {
                 <span className="hero-title-signature"> 朱磊</span>
               </p>
               <p className="hero-subtitle is-inverted">推理 · 检索 · Agent · 苏州</p>
+              <p className="hero-kicker is-inverted">ECARX · 吉利控股</p>
             </div>
             <p className="hero-prompt is-inverted">
               SCROLL / <span className="hero-prompt-move">MOVE / </span>CLICK
@@ -299,15 +317,9 @@ export function Hero() {
             <span className="hero-about-back">点击返回 · click to return</span>
           </div>
           <div className="hero-about-copy">
-            <p lang="zh-Hans">
-              我是 Peter Zhu（朱磊），在苏州、在 ECARX（亿咖通，吉利控股）做大模型系统。白天把推理跑稳，把检索在关键词和向量对不上的时候也做诚实，让 Agent 的动作留得住痕迹。
-            </p>
-            <p>
-              Most days at ECARX go into production inference, retrieval, and agents — serving models, keeping search honest when BM25 and vector scores disagree, and giving agent tools a policy trail instead of a raw pipe to the web.
-            </p>
-            <p lang="zh-Hans">
-              开源是正经工作。GitHub 索引显示，截至 2026-12-10，我在自己仓库之外有 60 个已合并的上游 PR；另有 72 个仍开着。我自己养的仓库是能直接跑的：
-            </p>
+            <p lang="zh-Hans">{heroAboutZh[0]}</p>
+            <p>{heroAboutEn[0]}</p>
+            <p lang="zh-Hans">{heroAboutZh[1]}</p>
             <ul className="hero-about-projects">
               {projects.map((project) => (
                 <li key={project.name}>
@@ -315,17 +327,11 @@ export function Hero() {
                     {project.name}
                   </a>
                   {' — '}
-                  {project.name === 'deepinfer-hopper'
-                    ? 'Hopper / H200 inference'
-                    : project.name === 'search-gateway'
-                      ? 'self-hosted Web Search MCP'
-                      : 'OpenSearch hybrid search (BM25 + kNN)'}
+                  {project.line}
                 </li>
               ))}
             </ul>
-            <p>
-              Off the keyboard I lift, walk the hills around Suzhou, and cook for people I like feeding. No performance — just a life next to the work.
-            </p>
+            <p>{heroAboutEn[1]}</p>
           </div>
           <strong className="hero-about-sign">PETER ZHU / 朱磊</strong>
         </div>
