@@ -248,8 +248,8 @@ export function App() {
             <div className="upstream" id="upstream">
               <p className="section-label">Selected upstream PRs</p>
               <p className="upstream-lead">
-                <strong>60</strong> merged upstream pull requests outside my own repositories, as of
-                2026-12-10.{' '}
+                <strong>68</strong> merged upstream pull requests outside my own repositories, as of
+                2026-12-29.{' '}
                 <a href={mergedSearchUrl} target="_blank" rel="noopener noreferrer">
                   See the search <span>→</span>
                 </a>

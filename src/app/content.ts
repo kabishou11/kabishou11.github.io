@@ -14,12 +14,12 @@ export const aboutTitle = 'Production inference, retrieval, and agents'
 export const aboutParagraphs = [
   'I’m Peter Zhu (朱磊). I live in Suzhou and work on large-model systems at ECARX (Geely Holding).',
   'The work is production inference, retrieval, and agents in one stack: serving models on Hopper-class GPUs, keeping search honest when BM25 and vector scores disagree, and giving an agent a policy trail when it reaches the web.',
-  'I keep a small public set that matches that job, and I send the rest upstream. As of 2026-12-10, GitHub indexes 60 merged pull requests outside my own repositories.',
+  'I keep a small public set that matches that job, and I send the rest upstream. As of 2026-12-29, GitHub indexes 68 merged pull requests outside my own repositories.',
 ]
 
 export const heroAboutZh = [
   '我是 Peter Zhu（朱磊），在苏州、在 ECARX（亿咖通，吉利控股）做大模型系统。白天把推理跑稳，把检索在关键词和向量对不上的时候也做诚实，让 Agent 碰到网页时留得住策略痕迹。',
-  '开源是正经工作。截至 2026-12-10，GitHub 索引显示我在自己仓库之外有 60 个已合并的上游 PR。我自己养的仓库对着同一件事：',
+  '开源是正经工作。截至 2026-12-29，GitHub 索引显示我在自己仓库之外有 68 个已合并的上游 PR。我自己养的仓库对着同一件事：',
 ]
 
 export const heroAboutEn = [
@@ -74,6 +74,14 @@ export const projects = [
 ] as const
 
 export const featuredPrs = [
+  {
+    project: 'vLLM',
+    projectUrl: 'https://github.com/vllm-project/vllm',
+    number: 77459,
+    url: 'https://github.com/vllm-project/vllm/pull/77459',
+    what: 'Validate prompt token IDs in BaseRenderer._process_tokens',
+    isNew: false,
+  },
   {
     project: 'promptfoo',
     projectUrl: 'https://github.com/promptfoo/promptfoo',
